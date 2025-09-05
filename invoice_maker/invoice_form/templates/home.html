@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+  </head>
+  <body>
+    <h1>Welcome to the Invoice Maker App</h1>
+    {% if buyer %} 
+    {% for buyer in buyer %}
+    {{buyer.invoice_date}} 
+    {{buyer.invoice_no}}
+    {{buyer.buyer_name}}
+    {{buyer.buyer_gstin}} <br>
+    {{buyer.seller_name}} <br>
+    {{buyer.seller_gstin}}
+    {{buyer.uan}}
+    {% endfor %}
+    {% else %}
+    <a href="buyer/">ADD BUYER AND SELLER DETAILS?</a>
+    {% endif %}
+    {% if products %}
+    {% for product in products %}
+    {{product.product_description}}
+    {{product.product_quantity}}
+    {{product.product_price}}
+    {{product.sac}}
+    {% endfor %}
+    {% endif %}
+    <a href="products/">ADD PRODUCT</a>
+
+    <a href="generate/">GENERATE PDF</a>
+  </body>
+</html>

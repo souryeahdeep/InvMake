@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Jacques+Francois&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .first_line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .jacques-francois-regular {
+        font-family: "Jacques Francois", serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+
+      .second_line {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+      .fourth_line {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      table {
+        font-family: arial, sans-serif;
+        border-collapse: collapse;
+        width: 100%;
+      }
+
+      td,
+      th {
+        border: 1px solid #dddddd;
+        text-align: left;
+        padding: 8px;
+      }
+
+      tr:nth-child(even) {
+        background-color: #dddddd;
+      }
+    </style>
+  </head>
+  <body class="jacques-francois-regular">
+    <div class="first_line">
+      {% for buyer in buyer %}
+      <p>Invoice No:{{buyer.invoice_no}}</p>
+      <h2>TAX Invoice</h2>
+      <p>Mobile : 9830520044</p>
+    </div>
+    <h1 class="second_line">GANGULY INDUSTRIES</h1>
+    <div class="third_line">
+      Sellers Address : 24, G.T Road, Gourhati, Angus, Hooghly, WB
+    </div>
+    <div class="fourth_line">
+      <p>Sellers GSTIN : {{buyer.seller_gstin}}</p>
+      <p>UAN :  {{buyer.uan}}</p>
+    </div>
+    <div class="fifth_line">Buyers Name : {{buyer.buyer_name}}</div>
+    <div class="sixth_line">Buyer's GSTIN : {{buyer.buyer_gstin}}</div>
+    {% endfor %}
+    <div class="table">
+      <table>
+        <tr>
+          <th scope="col">SL NO</th>
+          <th scope="col">Description of Goods</th>
+          <th scope="col">SAC/HSN</th>
+          <th scope="col">QNTY</th>
+          <th scope="col">PRICES</th>
+          <th scope="col">AMOUNT</th>
+        </tr>
+        {% for product in products  %}
+        <tr>
+            <th scope="row">{{forloop.counter}}</th>
+            <td>{{product.product_description}}</td>
+            <td>{{product.sac}}</td>
+            <td>{{product.product_quantity}}</td>
+            <td>{{product.product_price}}</td>
+            <td>{{product.amount}}</td>
+        </tr>
+        {% endfor %}
+      </table>
+    </div>
+  </body>
+</html>
